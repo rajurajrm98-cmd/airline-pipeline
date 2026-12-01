@@ -1,10 +1,10 @@
 # Airline Pipeline
 
-An ETL pipeline for airline data, orchestrated with Apache Airflow.
+An ETL pipeline for OpenFlights airline data, orchestrated with Apache Airflow.
 
 ## Pipeline stages
 
-1. **Extract**: pulls the raw airline data
+1. **Extract**: pulls the raw OpenFlights airline data
 2. **Transform**: cleans and reshapes the data
 3. **Quality checks**: validates the transformed data
 4. **Load**: writes the final data to its destination
