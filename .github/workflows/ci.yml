@@ -1,0 +1,26 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download OpenFlights data
+        run: |
+          mkdir -p data
+          for f in airlines airports routes; do
+            curl -sSfL -o data/$f.dat https://raw.githubusercontent.com/jpatokal/openflights/master/data/$f.dat
+          done
+
+      - name: Run pipeline (extract, transform, quality checks, load)
+        run: python pipeline.py
